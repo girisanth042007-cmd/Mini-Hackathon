@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Assignments</h3>
+<div class="mb-3">
+  <form method="post" action="{{ url_for('assign') }}" style="display:inline;">
+    <button class="btn btn-warning">Assign Halls (auto)</button>
+  </form>
+  <a href="{{ url_for('download_all') }}" class="btn btn-success ms-2">Download All Tickets (ZIP)</a>
+</div>
+
+<div class="card p-3">
+  <table class="table table-sm">
+    <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Hall</th><th>Seat</th><th>Ticket</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.sid }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.course }}</td>
+        <td>{{ r.hall_name }}</td>
+        <td>{{ r.seat_no }}</td>
+        <td><a class="btn btn-sm btn-primary" href="{{ url_for('download_ticket', student_db_id=r.student_db_id) }}">Download PDF</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

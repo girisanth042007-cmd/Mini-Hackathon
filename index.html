@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-card p-4 mb-4 text-white rounded-3">
+  <h1>Exam Timetable & Hall Ticket Generator</h1>
+  <p class="lead">Generate timetables, assign halls and download hall tickets as PDFs.</p>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="stat-card p-3">
+      <h5>Students</h5>
+      <h2>{{ counts.students }}</h2>
+      <a href="{{ url_for('students') }}" class="stretched-link"></a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card p-3">
+      <h5>Exams</h5>
+      <h2>{{ counts.exams }}</h2>
+      <a href="{{ url_for('exams') }}" class="stretched-link"></a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card p-3">
+      <h5>Halls</h5>
+      <h2>{{ counts.halls }}</h2>
+      <a href="{{ url_for('halls') }}" class="stretched-link"></a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card p-3">
+      <h5>Assigned</h5>
+      <h2>{{ counts.assigned }}</h2>
+      <a href="{{ url_for('assignments') }}" class="stretched-link"></a>
+    </div>
+  </div>
+</div>
+{% endblock %}

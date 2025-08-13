@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Students</h3>
+
+<div class="row">
+  <div class="col-md-6">
+    <form method="post" enctype="multipart/form-data" class="card p-3 mb-3">
+      <h5>Upload CSV</h5>
+      <div class="mb-2">
+        <input type="file" name="file" accept=".csv" class="form-control">
+      </div>
+      <small>CSV columns: student_id,name,course</small>
+      <div class="mt-2"><button class="btn btn-primary">Upload CSV</button></div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <form method="post" class="card p-3 mb-3">
+      <h5>Add Student</h5>
+      <div class="mb-2"><input name="student_id" class="form-control" placeholder="Student ID"></div>
+      <div class="mb-2"><input name="name" class="form-control" placeholder="Full Name"></div>
+      <div class="mb-2"><input name="course" class="form-control" placeholder="Course (optional)"></div>
+      <div><button class="btn btn-success">Add</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="card p-3">
+  <h5>All Students</h5>
+  <table class="table table-sm table-hover">
+    <thead><tr><th>ID</th><th>Student ID</th><th>Name</th><th>Course</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr><td>{{ s.id }}</td><td>{{ s.student_id }}</td><td>{{ s.name }}</td><td>{{ s.course }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Halls</h3>
+<div class="card p-3 mb-3">
+  <form method="post">
+    <div class="row g-2">
+      <div class="col-md-6"><input name="name" class="form-control" placeholder="Hall name (e.g. Hall A)"></div>
+      <div class="col-md-4"><input name="capacity" type="number" class="form-control" placeholder="Capacity"></div>
+      <div class="col-md-2"><button class="btn btn-primary">Add Hall</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="card p-3">
+  <h5>Halls</h5>
+  <table class="table table-sm">
+    <thead><tr><th>Name</th><th>Capacity</th></tr></thead>
+    <tbody>
+      {% for h in halls %}
+      <tr><td>{{ h.name }}</td><td>{{ h.capacity }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

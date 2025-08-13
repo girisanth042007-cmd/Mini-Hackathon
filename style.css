@@ -1,0 +1,62 @@
+/* static/css/style.css */
+
+:root{
+  --glass-bg: rgba(255,255,255,0.08);
+  --card-bg: rgba(255,255,255,0.06);
+  --accent1: #6a11cb;
+  --accent2: #2575fc;
+}
+
+*{ box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+
+body{
+  min-height:100vh;
+  margin:0;
+  background: linear-gradient(135deg, rgba(106,17,203,0.9) 0%, rgba(37,117,252,0.9) 50%, rgba(255,134,95,0.9) 100%);
+  background-attachment: fixed;
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* translucent container */
+.container{
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+/* header */
+.site-header .navbar{
+  background: transparent;
+  margin-bottom: 14px;
+}
+.navbar-brand{ font-weight:700; color: #fff !important; letter-spacing: 0.2px; }
+
+/* hero */
+.hero-card{
+  background: linear-gradient(135deg, rgba(0,0,0,0.12), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+}
+
+/* small stat cards */
+.stat-card{
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 18px;
+  min-height:110px;
+}
+
+/* forms and cards */
+.card{ background: rgba(255,255,255,0.04); color: #fff; border:none; }
+.table{ color:#fff; }
+.table thead th{ color: #fff; opacity:0.9; }
+
+/* buttons */
+.btn-primary{ background: linear-gradient(90deg,var(--accent1),var(--accent2)); border:none; box-shadow: 0 6px 18px rgba(0,0,0,0.16); }
+.btn-success{ background: #07ad5f; border:none; }
+
+/* responsive tweaks */
+@media (max-width:800px){
+  .container{ padding:12px; }
+}
